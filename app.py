@@ -40,6 +40,7 @@ from fl_plugin_manager import (
     FLPluginManager, PluginTriplet, CustomFolderNode, find_triplet_files,
     DEFAULT_FORMAT_PRIORITY,
 )
+import resources_rc
 
 # ==============================================================================
 # QSS Stylesheets
@@ -203,24 +204,24 @@ QHeaderView::section {
     font-weight: bold;
 }
 QHeaderView::up-arrow {
-    image: url(sort_up.svg);
+    image: url(:/icons/sort_up.svg);
     width: 12px;
     height: 12px;
 }
 QHeaderView::down-arrow {
-    image: url(sort_down.svg);
+    image: url(:/icons/sort_down.svg);
     width: 12px;
     height: 12px;
 }
 QTreeView::branch:has-children:!has-siblings:closed,
 QTreeView::branch:closed:has-children:has-siblings {
     border-image: none;
-    image: url(branch_closed.svg);
+    image: url(:/icons/branch_closed.svg);
 }
 QTreeView::branch:open:has-children:!has-siblings,
 QTreeView::branch:open:has-children:has-siblings {
     border-image: none;
-    image: url(branch_open.svg);
+    image: url(:/icons/branch_open.svg);
 }
 QTreeView::branch {
     background: transparent;
@@ -489,12 +490,12 @@ QHeaderView::section {
 QTreeView::branch:has-children:!has-siblings:closed,
 QTreeView::branch:closed:has-children:has-siblings {
     border-image: none;
-    image: url(branch_closed_light.svg);
+    image: url(:/icons/branch_closed_light.svg);
 }
 QTreeView::branch:open:has-children:!has-siblings,
 QTreeView::branch:open:has-children:has-siblings {
     border-image: none;
-    image: url(branch_open_light.svg);
+    image: url(:/icons/branch_open_light.svg);
 }
 QTreeView::item {
     padding-top: 3px;

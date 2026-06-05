@@ -1,0 +1,10 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource prefix="/icons">
+    <file alias="branch_closed.svg">branch_closed.svg</file>
+    <file alias="branch_closed_light.svg">branch_closed_light.svg</file>
+    <file alias="branch_open.svg">branch_open.svg</file>
+    <file alias="branch_open_light.svg">branch_open_light.svg</file>
+    <file alias="sort_down.svg">sort_down.svg</file>
+    <file alias="sort_up.svg">sort_up.svg</file>
+</qresource>
+</RCC>
