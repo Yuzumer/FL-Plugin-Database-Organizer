@@ -222,6 +222,65 @@ class FLPluginManager:
         self.generators_tree: Optional[CustomFolderNode] = None
 
         self._cached_installed_triplets: Optional[List[PluginTriplet]] = None
+        self.load_settings()
+
+    def get_settings_file_path(self) -> Path:
+        try:
+            from PySide6.QtCore import QStandardPaths
+            config_dir = QStandardPaths.writableLocation(QStandardPaths.AppConfigLocation)
+            if not config_dir:
+                return Path("settings.json").resolve()
+            return Path(config_dir) / "settings.json"
+        except Exception:
+            return Path("settings.json").resolve()
+
+    def load_settings(self) -> None:
+        path = self.get_settings_file_path()
+        if not path.exists():
+            return
+        try:
+            import json
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            
+            db_path_str = data.get("db_path", "")
+            if db_path_str:
+                self.db_path = Path(db_path_str).resolve()
+            
+            format_priority = data.get("format_priority", None)
+            if format_priority is not None:
+                self.format_priority = format_priority
+                
+            ignore_patterns = data.get("ignore_patterns", None)
+            if ignore_patterns is not None:
+                self.ignore_patterns = ignore_patterns
+        except Exception:
+            pass
+
+    def save_settings(self, is_dark_mode: bool = True, auto_backup_enabled: bool = False) -> None:
+        path = self.get_settings_file_path()
+        try:
+            os.makedirs(path.parent, exist_ok=True)
+            import json
+            existing_data = {}
+            if path.exists():
+                try:
+                    with open(path, "r", encoding="utf-8") as f:
+                        existing_data = json.load(f)
+                except Exception:
+                    pass
+            
+            data = {
+                "is_dark_mode": existing_data.get("is_dark_mode", is_dark_mode),
+                "auto_backup_enabled": existing_data.get("auto_backup_enabled", auto_backup_enabled),
+                "db_path": str(self.db_path) if self.db_path else "",
+                "format_priority": self.format_priority,
+                "ignore_patterns": self.ignore_patterns,
+            }
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=4)
+        except Exception:
+            pass
 
     def clear_installed_cache(self) -> None:
         self._cached_installed_triplets = None

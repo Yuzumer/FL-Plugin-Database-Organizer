@@ -1139,6 +1139,7 @@ class SettingsDialog(QDialog):
         else:
             self.main_win.apply_dark_theme()
             self.theme_btn.setText("Switch to Light Mode")
+        self.main_win.save_settings()
 
     def _export_preset(self) -> None:
         path, ok = QFileDialog.getSaveFileName(
@@ -1286,6 +1287,7 @@ class SettingsDialog(QDialog):
         ]
 
         self.accept()
+        self.main_win.save_settings()
 
     def _run_auto_sort(self) -> None:
         uncategorized_count = sum(
@@ -1565,11 +1567,15 @@ class FLPluginDatabaseOrganizer(QMainWindow):
         self.is_dark_mode = True
         self.auto_backup_enabled = False
         self.manager = FLPluginManager()
+        self._load_app_settings()
         self._active_threads: List[QThread] = []
         self._initial_resize_done = False   # track first-scan column sizing
 
         self._build_ui()
-        self.apply_dark_theme()
+        if self.is_dark_mode:
+            self.apply_dark_theme()
+        else:
+            self.apply_light_theme()
 
     # =========================================================================
     # UI Construction
@@ -1809,6 +1815,25 @@ class FLPluginDatabaseOrganizer(QMainWindow):
         if app:
             app.setStyleSheet(LIGHT_THEME_QSS)
         self.setStyleSheet(LIGHT_THEME_QSS)
+
+    def _load_app_settings(self) -> None:
+        path = self.manager.get_settings_file_path()
+        if not path.exists():
+            return
+        try:
+            import json
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            self.is_dark_mode = data.get("is_dark_mode", True)
+            self.auto_backup_enabled = data.get("auto_backup_enabled", False)
+        except Exception as e:
+            logging.error(f"Failed to load app settings: {e}")
+
+    def save_settings(self) -> None:
+        self.manager.save_settings(
+            is_dark_mode=self.is_dark_mode,
+            auto_backup_enabled=self.auto_backup_enabled
+        )
 
     def _open_settings(self) -> None:
         is_active = (self.stack.currentIndex() == 1)
@@ -2327,6 +2352,7 @@ class FLPluginDatabaseOrganizer(QMainWindow):
             self.welcome_path_edit.setText(str(self.manager.db_path))
             self.ws_path_edit.setText(str(self.manager.db_path))
             self.show_status(f"Path updated: {self.manager.db_path}")
+            self.save_settings()
 
     def _backup_database(self) -> None:
         if not self.manager.db_path.exists():
