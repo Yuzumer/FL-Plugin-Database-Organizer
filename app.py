@@ -46,128 +46,171 @@ from fl_plugin_manager import (
 # ==============================================================================
 
 DARK_THEME_QSS = """
-QMainWindow, QDialog {
-    background-color: #121212;
+QMainWindow {
+    background-color: #111112;
+}
+QDialog, SettingsDialog {
+    background-color: #121214;
+}
+QScrollArea, QScrollArea > QWidget, QScrollArea > QWidget > QWidget {
+    background-color: #121214;
+    border: none;
 }
 QWidget {
-    background-color: #121212;
-    color: #e0e0e0;
+    color: #ffffff;
     font-family: "Segoe UI", "Inter", sans-serif;
     font-size: 10pt;
 }
 QFrame#panel {
-    background-color: #1e1e1e;
-    border: 1px solid #2d2d2d;
-    border-radius: 8px;
+    background-color: #18181c;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 0px;
 }
 QFrame#welcomeCard {
-    background-color: #1e1e1e;
-    border: 1px solid #2d2d2d;
-    border-radius: 12px;
+    background-color: #18181c;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 0px;
 }
 QLabel {
-    color: #e0e0e0;
+    color: #ffffff;
     font-weight: 500;
+    background-color: transparent;
 }
 QLabel#heroTitle {
     color: #ffffff;
     font-size: 22pt;
     font-weight: bold;
+    background-color: transparent;
 }
 QLabel#heroSubtitle {
-    color: #aaaaaa;
+    color: #a0a0a5;
     font-size: 10pt;
+    background-color: transparent;
 }
 QLabel#sectionLabel {
-    color: #ff8c00;
+    color: #ff6b00;
     font-size: 9pt;
     font-weight: bold;
+    background-color: transparent;
 }
 QLineEdit, QComboBox, QTextEdit {
-    background-color: #252525;
-    border: 1px solid #2d2d2d;
-    border-radius: 4px;
+    background-color: #18181c;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0px;
     padding: 4px 8px;
     color: #ffffff;
 }
 QLineEdit:focus, QComboBox:focus, QTextEdit:focus {
-    border: 1px solid #ff8c00;
+    border: 1px solid #ff6b00;
 }
 QPushButton {
-    background-color: #2d2d2d;
-    border: 1px solid #3d3d3d;
-    border-radius: 4px;
+    background-color: #222228;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 0px;
     padding: 8px 16px;
     color: #ffffff;
-    font-weight: bold;
+    font-weight: normal;
 }
 QPushButton:hover {
-    background-color: #3d3d3d;
-    border-color: #ff8c00;
+    background-color: #2e2e36;
+    border-color: rgba(255, 255, 255, 0.25);
 }
 QPushButton:pressed {
-    background-color: #1a1a1a;
+    background-color: #111112;
 }
 QPushButton:disabled {
-    background-color: #1e1e1e;
-    color: #555555;
-    border-color: #2d2d2d;
+    background-color: #18181c;
+    color: #8e8e93;
+    border-color: rgba(255, 255, 255, 0.04);
 }
-QPushButton#actionBtn {
-    background-color: #ff8c00;
-    color: #121212;
+QPushButton#settingsBtn {
+    background-color: #ff6b00;
+    color: #111112;
+    font-weight: bold;
     border: none;
+    border-radius: 0px;
+    padding: 8px 16px;
 }
-QPushButton#actionBtn:hover {
-    background-color: #ffa500;
+QPushButton#settingsBtn:hover {
+    background-color: #ff8533;
 }
-QPushButton#actionBtn:disabled {
-    background-color: #5a3a00;
-    color: #888888;
+QPushButton#settingsBtn:pressed {
+    background-color: #cc5600;
+}
+QPushButton#secondaryBtn {
+    background-color: #222228;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 0px;
+    padding: 8px 16px;
+    color: #ffffff;
+    font-weight: normal;
+}
+QPushButton#secondaryBtn:hover {
+    background-color: #2e2e36;
+    border-color: rgba(255, 255, 255, 0.25);
+}
+QPushButton#secondaryBtn:pressed {
+    background-color: #111112;
 }
 QPushButton#scanBtn {
-    background-color: #ff8c00;
-    color: #121212;
+    background-color: #ff6b00;
+    color: #111112;
     border: none;
     font-size: 13pt;
     font-weight: bold;
-    border-radius: 8px;
+    border-radius: 0px;
     padding: 14px 40px;
 }
 QPushButton#scanBtn:hover {
-    background-color: #ffa500;
+    background-color: #ff8533;
 }
 QPushButton#dangerBtn {
     background-color: #c0392b;
     color: #ffffff;
     border: none;
+    border-radius: 0px;
 }
 QPushButton#dangerBtn:hover {
     background-color: #e74c3c;
 }
-QTableWidget, QTreeWidget {
-    background-color: #1e1e1e;
-    border: 1px solid #2d2d2d;
-    border-radius: 4px;
-    gridline-color: #2d2d2d;
-    selection-background-color: #ff8c00;
-    selection-color: #121212;
-    color: #e0e0e0;
+QTableWidget, QTreeWidget, QTreeView {
+    background-color: #18181c;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 0px;
+    gridline-color: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+    alternate-background-color: transparent;
 }
 QTableWidget::item {
+    background-color: transparent;
     padding: 6px;
     padding-left: 10px;
 }
 QTableCornerButton::section {
-    background-color: #121212;
+    background-color: #111112;
+    border: none;
+}
+QHeaderView {
+    background-color: #1a1a20;
     border: none;
 }
 QHeaderView::section {
-    background-color: #2a2a2a;
+    background-color: #1a1a20;
     color: #ffffff;
     padding: 6px;
-    border: 1px solid #2d2d2d;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     font-weight: bold;
+}
+QHeaderView::up-arrow {
+    image: url(sort_up.svg);
+    width: 12px;
+    height: 12px;
+}
+QHeaderView::down-arrow {
+    image: url(sort_down.svg);
+    width: 12px;
+    height: 12px;
 }
 QTreeView::branch:has-children:!has-siblings:closed,
 QTreeView::branch:closed:has-children:has-siblings {
@@ -179,94 +222,147 @@ QTreeView::branch:open:has-children:has-siblings {
     border-image: none;
     image: url(branch_open.svg);
 }
-QTreeView::item {
+QTreeView::branch {
+    background: transparent;
+    background-color: transparent;
+    border: none;
+}
+QTreeView::branch:selected, QTreeView::branch:selected:!active {
+    background-color: transparent;
+}
+QTreeView {
+    outline: none;
+    show-decoration-selected: 0;
+}
+QTreeView::item, QTreeWidget::item {
+    background: transparent;
+    background-color: transparent;
+    border: none;
+    color: #ffffff;
     padding-top: 3px;
     padding-bottom: 3px;
+    outline: none;
+}
+QTreeView::item:hover, QTreeWidget::item:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+}
+QTreeView[dragActive="true"]::item:drop-active, QTreeWidget[dragActive="true"]::item:drop-active {
+    background-color: rgba(255, 107, 0, 0.15);
+    color: #ffffff;
+    border: 1px solid #ff6b00;
+}
+QTreeView::item:selected, QTreeView::item:selected:active, QTreeView::item:selected:!active,
+QTreeWidget::item:selected, QTreeWidget::item:selected:active, QTreeWidget::item:selected:!active {
+    background-color: #2a2a30;
+    color: #ffffff;
+    border-left: 3px solid #ff6b00;
+}
+QTreeView::drop-indicator {
+    background: #ff6b00;
+    height: 2px;
 }
 QTabWidget::pane {
-    border: 1px solid #2d2d2d;
-    background-color: #1e1e1e;
-    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: #18181c;
+    border-radius: 0px;
 }
 QTabBar::tab {
-    background-color: #2d2d2d;
-    color: #888888;
+    background-color: #25252a;
+    color: #8e8e93;
     padding: 8px 16px;
-    border-top-left-radius: 4px;
-    border-top-right-radius: 4px;
-    border: 1px solid #2d2d2d;
+    border-top-left-radius: 0px;
+    border-top-right-radius: 0px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-bottom: none;
 }
 QTabBar::tab:selected {
-    background-color: #1e1e1e;
+    background-color: #18181c;
     color: #ffffff;
-    border-bottom: 2px solid #ff8c00;
+    border-bottom: 2px solid #ff6b00;
 }
 QScrollBar:vertical {
-    background-color: #1e1e1e;
-    width: 12px;
+    background: #111112;
+    width: 8px;
     margin: 0px;
 }
 QScrollBar::handle:vertical {
-    background-color: #2d2d2d;
+    background: #4a4a52;
     min-height: 20px;
-    border-radius: 6px;
+    border-radius: 0px;
 }
 QScrollBar::handle:vertical:hover {
-    background-color: #ff8c00;
+    background: #ff6b00;
+}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    background: none;
+    border: none;
+    height: 0px;
+}
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+    background: none;
 }
 QScrollBar:horizontal {
-    background-color: #1e1e1e;
-    height: 12px;
+    background: #111112;
+    height: 8px;
     margin: 0px;
 }
 QScrollBar::handle:horizontal {
-    background-color: #2d2d2d;
+    background: #4a4a52;
     min-width: 20px;
-    border-radius: 6px;
+    border-radius: 0px;
 }
 QScrollBar::handle:horizontal:hover {
-    background-color: #ff8c00;
+    background: #ff6b00;
+}
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    background: none;
+    border: none;
+    width: 0px;
+}
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
+    background: none;
 }
 QStatusBar {
-    background-color: #1a1a1a;
-    color: #888888;
-    border-top: 1px solid #2d2d2d;
+    background-color: #111112;
+    color: #8e8e93;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 QProgressBar {
-    border: 1px solid #2d2d2d;
-    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0px;
     text-align: center;
-    background-color: #252525;
+    background-color: #18181c;
     color: #ffffff;
 }
 QProgressBar::chunk {
-    background-color: #ff8c00;
+    background-color: #ff6b00;
 }
 QListWidget {
-    background-color: #252525;
-    border: 1px solid #2d2d2d;
-    border-radius: 4px;
-    color: #e0e0e0;
+    background-color: #18181c;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0px;
+    color: #ffffff;
 }
 QListWidget::item:selected {
-    background-color: #ff8c00;
-    color: #121212;
+    background-color: #ff6b00;
+    color: #111112;
 }
 QCheckBox {
-    color: #e0e0e0;
+    color: #ffffff;
     spacing: 8px;
+    background-color: transparent;
 }
 QCheckBox::indicator {
     width: 16px;
     height: 16px;
-    border: 1px solid #3d3d3d;
-    border-radius: 3px;
-    background-color: #252525;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 0px;
+    background-color: #18181c;
 }
 QCheckBox::indicator:checked {
-    background-color: #ff8c00;
-    border-color: #ff8c00;
+    background-color: #ff6b00;
+    border-color: #ff6b00;
 }
 """
 
@@ -527,14 +623,15 @@ class ScanWorker(QObject):
     finished = Signal()
     error = Signal(str)           # full traceback string
 
-    def __init__(self, manager: FLPluginManager):
+    def __init__(self, manager: FLPluginManager, force_installed_scan: bool = False):
         super().__init__()
         self.manager = manager
+        self.force_installed_scan = force_installed_scan
 
     @Slot()
     def run(self) -> None:
         try:
-            self.manager.scan(progress_callback=self._on_progress)
+            self.manager.scan(force_installed_scan=self.force_installed_scan, progress_callback=self._on_progress)
             self.finished.emit()
         except Exception:
             tb = traceback.format_exc()
@@ -570,12 +667,21 @@ class GenericWorker(QObject):
     def run(self) -> None:
         try:
             self.status_message.emit(f"{self.status_prefix}…")
+            
+            import inspect
+            try:
+                sig = inspect.signature(self.func)
+                if "progress_signal" in sig.parameters:
+                    self.kwargs["progress_signal"] = self.progress
+                if "status_message" in sig.parameters:
+                    self.kwargs["status_message"] = self.status_message
+            except Exception:
+                pass
+
             result = self.func(*self.args, **self.kwargs)
-            # After every file operation, run a fresh scan (no progress callback
-            # needed here — this is a quick background refresh)
             self.progress.emit(50, "Refreshing index…")
             self.status_message.emit(f"{self.status_prefix} (50%): Refreshing index…")
-            self.manager.scan()
+            self.manager.scan(force_installed_scan=False)
             self.progress.emit(100, "Done")
             self.status_message.emit(f"{self.status_prefix} (100%): Done")
             self.finished.emit(result)
@@ -636,53 +742,97 @@ class AutoSortWorker(QObject):
             self.error.emit(tb)
 
 
-# ==============================================================================
-# Help Dialog
-# ==============================================================================
+class RestoreWorker(QObject):
+    progress = Signal(int, str)
+    status_message = Signal(str)
+    finished = Signal()
+    error = Signal(str)
 
-class HelpDialog(QDialog):
-    """Simple scrollable modal User Guide dialog."""
-    def __init__(self, parent: Optional[QWidget] = None):
-        super().__init__(parent)
-        self.setWindowTitle("User Guide")
-        self.setMinimumSize(550, 450)
-        self.setModal(True)
+    def __init__(self, manager: FLPluginManager, backup_zip_path: str):
+        super().__init__()
+        self.manager = manager
+        self.backup_zip_path = Path(backup_zip_path)
 
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(16, 16, 16, 16)
-        layout.setSpacing(12)
-
-        text = QTextEdit(self)
-        text.setReadOnly(True)
-        text.setMarkdown(
-            "# FL Studio Plugin Database Organizer User Guide\n\n"
-            "This utility scans and helps you organize your FL Studio plugin presets "
-            "into a clean custom folder structure.\n\n"
-            "### 1. Welcome Screen\n"
-            "- Check or select your FL Studio **Plugin database** folder.\n"
-            "- Use **Settings ⚙** to set format priority, configure theme, and manage skip filters.\n"
-            "- Press **Start Scan** to begin.\n\n"
-            "### 2. Organizing Plugins\n"
-            "- **Installed Plugins** (Left Table): Shows scanned plugins from the FL Studio 'Installed' folder. "
-            "Uncategorized plugins are highlighted in red.\n"
-            "- **Plugin Index** (Right Tree): Shows your custom categories. Select the Generators or Effects tab.\n"
-            "- **Drag & Drop**: Drag a plugin from the Left Table and drop it into a folder in the Right Tree.\n"
-            "- **Manage Folders**: Click **Create Folder** to build custom categories.\n"
-            "- **Rename & Delete**: Select any custom plugin preset or folder and click **Rename** or **Remove**.\n\n"
-            "### 3. Settings Tools\n"
-            "- **Auto-Sort by Vendor**: Automatically copies all uncategorized plugins into vendor-named folders.\n"
-            "- **Redundancy Checker**: Finds plugins that exist in multiple formats inside your custom folders "
-            "and lets you delete the lower-priority duplicates.\n\n"
-            "### 4. Safety Features\n"
-            "- **Loop Protection**: Built-in protection against Windows symlink and directory junction loops.\n"
-            "- **Auto-Backup**: Keep backups enabled in Settings to automatically zip your database before scan changes.\n"
-            "- **Crash Log**: All background errors are written to `crash.log` in the application folder."
-        )
-        layout.addWidget(text)
-
-        btn_box = QDialogButtonBox(QDialogButtonBox.Ok, self)
-        btn_box.accepted.connect(self.accept)
-        layout.addWidget(btn_box)
+    @Slot()
+    def run(self) -> None:
+        try:
+            import stat
+            import zipfile
+            import shutil
+            import os
+            
+            db_path = self.manager.db_path
+            
+            self.progress.emit(10, "Deleting existing custom folders…")
+            self.status_message.emit("Deleting existing custom folders…")
+            
+            # Delete existing custom folders
+            for base in ["Effects", "Generators"]:
+                base_dir = db_path / base
+                if base_dir.exists() and base_dir.is_dir():
+                    for root, dirs, files in os.walk(base_dir, topdown=False):
+                        for f in files:
+                            f_path = Path(root) / f
+                            try:
+                                os.chmod(f_path, stat.S_IWRITE)
+                                f_path.unlink()
+                            except Exception:
+                                pass
+                        for d in dirs:
+                            d_path = Path(root) / d
+                            try:
+                                os.chmod(d_path, stat.S_IWRITE)
+                                d_path.rmdir()
+                            except Exception:
+                                pass
+                    try:
+                        shutil.rmtree(base_dir, ignore_errors=True)
+                    except Exception as e:
+                        logging.warning("Failed to remove base_dir %s: %s", base_dir, e)
+            
+            self.progress.emit(40, "Extracting backup files…")
+            self.status_message.emit("Extracting backup files…")
+            
+            permission_warning_needed = False
+            with zipfile.ZipFile(self.backup_zip_path, 'r') as zf:
+                members = zf.infolist()
+                total = len(members)
+                for idx, member in enumerate(members):
+                    dest_file = db_path / member.filename
+                    
+                    try:
+                        dest_file.relative_to(db_path)
+                    except ValueError:
+                        continue
+                        
+                    dest_file.parent.mkdir(parents=True, exist_ok=True)
+                    
+                    if dest_file.exists() and dest_file.is_file():
+                        try:
+                            os.chmod(dest_file, stat.S_IWRITE)
+                        except Exception:
+                            pass
+                            
+                    try:
+                        zf.extract(member, db_path)
+                    except PermissionError as pe:
+                        permission_warning_needed = True
+                        logging.warning("Permission denied while extracting %s: %s", member.filename, pe)
+                    except Exception as e:
+                        logging.error("Failed to extract %s: %s", member.filename, e)
+                    
+                    if total > 0:
+                        pct = 40 + int(50 * (idx + 1) / total)
+                        self.progress.emit(pct, f"Extracting: {member.filename}")
+                        self.status_message.emit(f"Extracting ({pct}%): {member.filename}")
+            
+            self.progress.emit(95, "Extraction completed…")
+            self.status_message.emit("Extraction complete, preparing database rescan…")
+            self.finished.emit()
+        except Exception:
+            tb = traceback.format_exc()
+            logging.error("RestoreWorker exception:\n%s", tb)
+            self.error.emit(tb)
 
 
 # ==============================================================================
@@ -805,18 +955,28 @@ class RedundancyCheckerDialog(QDialog):
         if confirm != QMessageBox.Yes:
             return
 
-        errors = []
-        for t in to_delete:
-            try:
-                self.manager.delete_plugin(t.fst_path)
-            except Exception as e:
-                errors.append(str(e))
-
-        if errors:
-            QMessageBox.warning(self, "Some Errors", "\n".join(errors))
-
         self.accept()
-        self.main_win._run_scan()
+
+        def batch_delete(triplets, status_message=None, progress_signal=None):
+            total = len(triplets)
+            for idx, t in enumerate(triplets):
+                msg = f"Deleting preset {t.name} ({idx+1}/{total})…"
+                if status_message:
+                    status_message.emit(msg)
+                if progress_signal:
+                    pct = int((idx / total) * 50)
+                    progress_signal.emit(pct, msg)
+                try:
+                    self.manager.delete_plugin(t.fst_path)
+                except Exception:
+                    pass
+
+        self.main_win.run_async(
+            batch_delete,
+            callback=lambda _: self.main_win.show_status(f"Deleted {len(to_delete)} redundant presets."),
+            status_prefix="Deleting Redundant Presets",
+            triplets=to_delete
+        )
 
 
 # ==============================================================================
@@ -861,10 +1021,28 @@ class SettingsDialog(QDialog):
 
         # ── Theme ──────────────────────────────────────────────────────────────
         self._section(layout, "Theme")
-        self.theme_combo = QComboBox(self)
-        self.theme_combo.addItems(["Dark Mode", "Light Mode"])
-        self.theme_combo.setCurrentIndex(0 if self.main_win.is_dark_mode else 1)
-        layout.addWidget(self.theme_combo)
+        self.theme_btn = QPushButton("Switch to Light Mode" if self.main_win.is_dark_mode else "Switch to Dark Mode", self)
+        self.theme_btn.clicked.connect(self._toggle_theme)
+        layout.addWidget(self.theme_btn)
+
+        # ── Preset Export & Import ─────────────────────────────────────────────
+        self._section(layout, "Preset Export & Import")
+        preset_desc = QLabel(
+            "Export the folder structure (Effects & Generators) to JSON,\n"
+            "or import folders from a JSON preset file."
+        )
+        preset_desc.setObjectName("heroSubtitle")
+        preset_desc.setWordWrap(True)
+        layout.addWidget(preset_desc)
+
+        preset_row = QHBoxLayout()
+        export_btn = QPushButton("📤 Export Preset", self)
+        export_btn.clicked.connect(self._export_preset)
+        import_btn = QPushButton("📥 Import Preset", self)
+        import_btn.clicked.connect(self._import_preset)
+        preset_row.addWidget(export_btn)
+        preset_row.addWidget(import_btn)
+        layout.addLayout(preset_row)
 
         # ── Format Priority ────────────────────────────────────────────────────
         self._section(layout, "Format Priority  (drag to reorder — top = highest)")
@@ -880,6 +1058,16 @@ class SettingsDialog(QDialog):
         self.auto_backup_chk = QCheckBox("Automatically backup database before each scan", self)
         self.auto_backup_chk.setChecked(self.main_win.auto_backup_enabled)
         layout.addWidget(self.auto_backup_chk)
+
+        # ── Restore Backup ─────────────────────────────────────────────────────
+        self._section(layout, "Restore Backup")
+        restore_desc = QLabel("Restore your folder structures from a previously saved ZIP backup.")
+        restore_desc.setObjectName("heroSubtitle")
+        layout.addWidget(restore_desc)
+
+        restore_btn = QPushButton("⏪ Restore Backup", self)
+        restore_btn.clicked.connect(self._restore_backup)
+        layout.addWidget(restore_btn)
 
         # ── Ignore Patterns ────────────────────────────────────────────────────
         self._section(layout, "Ignore Patterns  (one glob per line, e.g. Demo*, *Trial*)")
@@ -905,6 +1093,12 @@ class SettingsDialog(QDialog):
         if not self.is_workspace_active:
             autosort_btn.setEnabled(False)
             autosort_btn.setToolTip("Please run an initial scan to unlock this feature.")
+            export_btn.setEnabled(False)
+            export_btn.setToolTip("Please run an initial scan to unlock this feature.")
+            import_btn.setEnabled(False)
+            import_btn.setToolTip("Please run an initial scan to unlock this feature.")
+            restore_btn.setEnabled(False)
+            restore_btn.setToolTip("Please run an initial scan to unlock this feature.")
         layout.addWidget(autosort_btn)
 
         # ── Redundancy Checker ─────────────────────────────────────────────────
@@ -938,12 +1132,143 @@ class SettingsDialog(QDialog):
         lbl.setObjectName("sectionLabel")
         layout.addWidget(lbl)
 
-    def _apply(self) -> None:
-        # Theme
-        if self.theme_combo.currentIndex() == 0:
-            self.main_win.apply_dark_theme()
-        else:
+    def _toggle_theme(self) -> None:
+        if self.main_win.is_dark_mode:
             self.main_win.apply_light_theme()
+            self.theme_btn.setText("Switch to Dark Mode")
+        else:
+            self.main_win.apply_dark_theme()
+            self.theme_btn.setText("Switch to Light Mode")
+
+    def _export_preset(self) -> None:
+        path, ok = QFileDialog.getSaveFileName(
+            self, "Export Folder Structure Preset", "", "JSON Files (*.json)"
+        )
+        if not ok or not path:
+            return
+
+        try:
+            db_path = self.main_win.manager.db_path
+            rel_paths = []
+
+            for base in ["Effects", "Generators"]:
+                base_dir = db_path / base
+                if base_dir.exists() and base_dir.is_dir():
+                    for root, dirs, _ in os.walk(base_dir):
+                        for d in dirs:
+                            full_path = Path(root) / d
+                            try:
+                                rel_path = full_path.relative_to(db_path)
+                                rel_paths.append(rel_path.as_posix())
+                            except ValueError:
+                                continue
+
+            import json
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump({"folders": rel_paths}, f, indent=4)
+
+            QMessageBox.information(self, "Export Success", "Folder structure preset exported successfully!")
+        except Exception as e:
+            QMessageBox.critical(self, "Export Error", f"Failed to export preset:\n{e}")
+
+    def _import_preset(self) -> None:
+        path, ok = QFileDialog.getOpenFileName(
+            self, "Import Folder Structure Preset", "", "JSON Files (*.json)"
+        )
+        if not ok or not path:
+            return
+
+        confirm = QMessageBox.warning(
+            self, "Confirm Import",
+            "This will completely wipe your current custom folders (Effects and Generators) and recreate the folder structures from the preset.\n\n"
+            "This cannot be undone. Are you sure you want to continue?",
+            QMessageBox.Yes | QMessageBox.No, QMessageBox.No
+        )
+        if confirm != QMessageBox.Yes:
+            return
+
+        try:
+            import json
+            import stat
+            import shutil
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+
+            folders = data.get("folders", [])
+            db_path = self.main_win.manager.db_path
+
+            # Wiping the custom Effects and Generators folders completely
+            for base in ["Effects", "Generators"]:
+                base_dir = db_path / base
+                if base_dir.exists() and base_dir.is_dir():
+                    for root, dirs, files in os.walk(base_dir, topdown=False):
+                        for file_name in files:
+                            file_path = Path(root) / file_name
+                            try:
+                                os.chmod(file_path, stat.S_IWRITE)
+                                file_path.unlink()
+                            except Exception:
+                                pass
+                        for dir_name in dirs:
+                            dir_path = Path(root) / dir_name
+                            try:
+                                os.chmod(dir_path, stat.S_IWRITE)
+                                dir_path.rmdir()
+                            except Exception:
+                                pass
+                    try:
+                        shutil.rmtree(base_dir, ignore_errors=True)
+                    except Exception:
+                        pass
+
+            created_count = 0
+            for f_rel in folders:
+                # Ensure it only recreates folders inside Effects or Generators
+                f_rel_clean = f_rel.replace("\\", "/").strip("/")
+                parts = f_rel_clean.split("/")
+                if not parts or parts[0] not in ["Effects", "Generators"]:
+                    continue
+                f_path = db_path / f_rel_clean
+                f_path.mkdir(parents=True, exist_ok=True)
+                created_count += 1
+
+            QMessageBox.information(
+                self, "Import Success",
+                f"Successfully imported preset!\nCreated {created_count} directories."
+            )
+            self.accept()
+            self.main_win._run_scan(force_installed_scan=False)
+        except Exception as e:
+            QMessageBox.critical(self, "Import Error", f"Failed to import preset:\n{e}")
+
+    def _restore_backup(self) -> None:
+        confirm = QMessageBox.warning(
+            self, "Confirm Restore",
+            "WARNING: Restoring a backup will completely replace your current custom folders (Effects and Generators).\n\n"
+            "This cannot be undone. Are you sure you want to continue?",
+            QMessageBox.Yes | QMessageBox.No, QMessageBox.No
+        )
+        if confirm != QMessageBox.Yes:
+            return
+
+        backup_dir = self.main_win.manager.db_path.parent / "Backup"
+        if not backup_dir.exists():
+            backup_dir = self.main_win.manager.db_path
+
+        path, ok = QFileDialog.getOpenFileName(
+            self, "Select Backup file to Restore", str(backup_dir), "ZIP Files (*.zip)"
+        )
+        if not ok or not path:
+            return
+
+        try:
+            self.accept()
+            self.main_win._run_restore(path)
+        except Exception as e:
+            QMessageBox.critical(self, "Restore Error", f"Failed to restore backup:\n{e}")
+
+    def _apply(self) -> None:
+        # Theme toggle is applied dynamically immediately, no action required here.
 
         # Format priority
         self.main_win.manager.format_priority = [
@@ -1002,42 +1327,51 @@ class InstalledPluginsTable(QTableWidget):
         super().__init__(parent)
         self.setDragEnabled(True)
         self.setSelectionBehavior(QAbstractItemView.SelectRows)
-        self.setSelectionMode(QAbstractItemView.SingleSelection)
+        self.setSelectionMode(QAbstractItemView.ExtendedSelection)
         self.setDragDropMode(QAbstractItemView.DragOnly)
         self.setEditTriggers(QAbstractItemView.NoEditTriggers)
 
     def startDrag(self, supported_actions: Qt.DropActions) -> None:
-        indexes = self.selectedIndexes()
-        if not indexes:
-            return
-        row = indexes[0].row()
-        name_item = self.item(row, 0)
-        type_item = self.item(row, 2)
-        if not name_item or not type_item:
+        selected_rows = sorted(list(set(index.row() for index in self.selectedIndexes())))
+        if not selected_rows:
             return
 
-        plugin_name = name_item.text()
-        plugin_type = type_item.text()
+        items_data = []
+        names = []
+        for row in selected_rows:
+            name_item = self.item(row, 0)
+            type_item = self.item(row, 2)
+            if name_item and type_item:
+                items_data.append(f"{name_item.text()}|{type_item.text()}")
+                names.append(name_item.text())
+
+        if not items_data:
+            return
 
         mime = QMimeData()
         mime.setData(
+            "application/x-fl-plugin-triplet-batch",
+            "\n".join(items_data).encode("utf-8"),
+        )
+        mime.setData(
             "application/x-fl-plugin-triplet",
-            f"{plugin_name}|{plugin_type}".encode("utf-8"),
+            items_data[0].encode("utf-8"),
         )
 
         drag = QDrag(self)
         drag.setMimeData(mime)
 
         is_dark = getattr(self.window(), "is_dark_mode", True)
-        px = QPixmap(130, 36)
+        drag_label = names[0] if len(names) == 1 else f"Copy {len(names)} Plugins"
+        px = QPixmap(150, 36)
         px.fill(QColor("#ff8c00" if is_dark else "#2c3e50"))
         p = QPainter(px)
         p.setPen(QColor("#121212" if is_dark else "#ffffff"))
-        p.drawText(px.rect(), Qt.AlignCenter, plugin_name)
+        p.drawText(px.rect(), Qt.AlignCenter, drag_label)
         p.end()
 
         drag.setPixmap(px)
-        drag.setHotSpot(QPoint(65, 18))
+        drag.setHotSpot(QPoint(75, 18))
         drag.exec(supported_actions)
 
 
@@ -1065,6 +1399,7 @@ class CustomPluginTreeWidget(QTreeWidget):
         self.setDragDropMode(QAbstractItemView.DragDrop)
         self.setDropIndicatorShown(False)
         self.header().setVisible(False)
+        self.setProperty("dragActive", "false")
 
     # ---- Helpers ----
 
@@ -1099,24 +1434,45 @@ class CustomPluginTreeWidget(QTreeWidget):
 
     # ---- Qt drag event overrides ----
 
+    # ---- Qt drag event overrides ----
+
+    def mousePressEvent(self, event) -> None:
+        item = self.itemAt(event.position().toPoint())
+        if not item:
+            self.clearSelection()
+        super().mousePressEvent(event)
+
     def dragEnterEvent(self, event) -> None:
         mime = event.mimeData()
-        if mime.hasFormat("application/x-fl-plugin-triplet"):
+        accepted = False
+        if mime.hasFormat("application/x-fl-plugin-triplet-batch") or mime.hasFormat("application/x-fl-plugin-triplet"):
             event.acceptProposedAction()
+            accepted = True
         elif mime.hasFormat("application/x-qabstractitemmodeldatalist"):
             selected = self.selectedItems()
             if selected:
                 meta = selected[0].data(0, Qt.UserRole) or {}
                 if not meta.get("is_folder", False):
                     event.acceptProposedAction()
-                    return
-            event.ignore()
+                    accepted = True
+        
+        if accepted:
+            self.setProperty("dragActive", "true")
+            self.style().unpolish(self)
+            self.style().polish(self)
         else:
             event.ignore()
 
     def dragMoveEvent(self, event) -> None:
         self._highlight_target(event.position().toPoint())
         event.acceptProposedAction()
+
+    def dragLeaveEvent(self, event) -> None:
+        self.setProperty("dragActive", "false")
+        self.setCurrentItem(None)
+        self.style().unpolish(self)
+        self.style().polish(self)
+        super().dragLeaveEvent(event)
 
     def dropEvent(self, event) -> None:
         """
@@ -1125,20 +1481,45 @@ class CustomPluginTreeWidget(QTreeWidget):
         Internal drop  → move_plugin()  then trigger scan
         Qt's default model behaviour is NOT used.
         """
+        self.setProperty("dragActive", "false")
+        self.style().unpolish(self)
+        self.style().polish(self)
         mime = event.mimeData()
         target_path = self._resolve_target_path(event.position().toPoint())
 
-        if mime.hasFormat("application/x-fl-plugin-triplet"):
-            data_str = mime.data("application/x-fl-plugin-triplet").data().decode("utf-8")
-            plugin_name, p_type = data_str.split("|", 1)
-            triplet = self.manager.active_installed_triplets.get((plugin_name, p_type))
-            if triplet:
+        if mime.hasFormat("application/x-fl-plugin-triplet-batch") or mime.hasFormat("application/x-fl-plugin-triplet"):
+            data_format = "application/x-fl-plugin-triplet-batch" if mime.hasFormat("application/x-fl-plugin-triplet-batch") else "application/x-fl-plugin-triplet"
+            data_str = mime.data(data_format).data().decode("utf-8")
+            
+            triplets_to_copy = []
+            for line in data_str.splitlines():
+                if "|" in line:
+                    plugin_name, p_type = line.split("|", 1)
+                    triplet = self.manager.active_installed_triplets.get((plugin_name, p_type))
+                    if triplet:
+                        triplets_to_copy.append(triplet)
+
+            if triplets_to_copy:
+                def batch_copy(triplets, target_custom_path, progress_signal=None, status_message=None):
+                    total = len(triplets)
+                    for idx, triplet in enumerate(triplets):
+                        msg = f"Writing preset {triplet.name} ({idx+1}/{total})…"
+                        if status_message:
+                            status_message.emit(msg)
+                        if progress_signal:
+                            pct = int((idx / total) * 50)
+                            progress_signal.emit(pct, msg)
+                        self.manager.copy_plugin(triplet, target_custom_path)
+                    if status_message:
+                        status_message.emit("Cleaning up references…")
+
                 self.main_window.run_async(
-                    self.manager.copy_plugin,
+                    batch_copy,
                     callback=lambda _: self.main_window.show_status(
-                        f"Copied '{plugin_name}' → {target_path.name}/"
+                        f"Copied {len(triplets_to_copy)} plugins → {target_path.name}/"
                     ),
-                    triplet=triplet,
+                    status_prefix="Copying Plugins",
+                    triplets=triplets_to_copy,
                     target_custom_path=target_path,
                 )
             event.acceptProposedAction()
@@ -1150,11 +1531,19 @@ class CustomPluginTreeWidget(QTreeWidget):
                 if not meta.get("is_folder", False):
                     src_path = Path(meta["path"])
                     if src_path.parent.resolve() != target_path.resolve():
+                        def single_move(source_fst_path, target_dir_path, status_message=None, progress_signal=None):
+                            if status_message:
+                                status_message.emit(f"Moving {source_fst_path.stem}…")
+                            if progress_signal:
+                                progress_signal.emit(25, f"Moving {source_fst_path.stem}…")
+                            self.manager.move_plugin(source_fst_path, target_dir_path)
+
                         self.main_window.run_async(
-                            self.manager.move_plugin,
+                            single_move,
                             callback=lambda _: self.main_window.show_status(
                                 f"Moved '{src_path.stem}' → {target_path.name}/"
                             ),
+                            status_prefix="Moving Preset",
                             source_fst_path=src_path,
                             target_dir_path=target_path,
                         )
@@ -1230,24 +1619,21 @@ class FLPluginDatabaseOrganizer(QMainWindow):
         self.welcome_path_edit.setText(str(self.manager.db_path))
         self.welcome_path_edit.setPlaceholderText("FL Studio Plugin Database path…")
 
-        open_explorer_btn_w = QPushButton("📂")
-        open_explorer_btn_w.setToolTip("Open database folder in Explorer")
-        open_explorer_btn_w.setFixedWidth(36)
-        open_explorer_btn_w.clicked.connect(self._open_in_explorer)
-
         welcome_browse_btn = QPushButton("Browse…")
+        welcome_browse_btn.setObjectName("secondaryBtn")
         welcome_browse_btn.clicked.connect(self._browse_path)
 
-        settings_btn = QPushButton("Settings ⚙")
+        settings_btn = QPushButton("Settings")
+        settings_btn.setObjectName("settingsBtn")
         settings_btn.setToolTip("Settings")
         settings_btn.clicked.connect(self._open_settings)
 
         help_btn = QPushButton("Help")
+        help_btn.setObjectName("secondaryBtn")
         help_btn.setToolTip("User Guide")
         help_btn.clicked.connect(self._open_help)
 
         path_row.addWidget(self.welcome_path_edit)
-        path_row.addWidget(open_explorer_btn_w)
         path_row.addWidget(welcome_browse_btn)
         path_row.addWidget(settings_btn)
         path_row.addWidget(help_btn)
@@ -1285,33 +1671,30 @@ class FLPluginDatabaseOrganizer(QMainWindow):
         self.ws_path_edit.setReadOnly(True)
         self.ws_path_edit.setText(str(self.manager.db_path))
 
-        open_explorer_btn_ws = QPushButton("📂")
-        open_explorer_btn_ws.setToolTip("Open database folder in Explorer")
-        open_explorer_btn_ws.setFixedWidth(36)
-        open_explorer_btn_ws.clicked.connect(self._open_in_explorer)
-
         ws_browse_btn = QPushButton("Browse…")
+        ws_browse_btn.setObjectName("secondaryBtn")
         ws_browse_btn.clicked.connect(self._browse_path)
 
-        self.backup_btn = QPushButton("Backup", self)
-        self.backup_btn.setObjectName("actionBtn")
+        self.backup_btn = QPushButton("Backup plugin database", self)
+        self.backup_btn.setObjectName("secondaryBtn")
         self.backup_btn.clicked.connect(self._backup_database)
 
-        self.refresh_btn = QPushButton("Refresh", self)
-        self.refresh_btn.setObjectName("actionBtn")
+        self.refresh_btn = QPushButton("Reread structure", self)
+        self.refresh_btn.setObjectName("secondaryBtn")
         self.refresh_btn.clicked.connect(self._run_scan)
 
-        self.settings_btn = QPushButton("Settings ⚙", self)
+        self.settings_btn = QPushButton("Settings", self)
+        self.settings_btn.setObjectName("settingsBtn")
         self.settings_btn.setToolTip("Settings")
         self.settings_btn.clicked.connect(self._open_settings)
 
         self.ws_help_btn = QPushButton("Help", self)
+        self.ws_help_btn.setObjectName("secondaryBtn")
         self.ws_help_btn.setToolTip("User Guide")
         self.ws_help_btn.clicked.connect(self._open_help)
 
         hbox.addWidget(QLabel("Path:"))
         hbox.addWidget(self.ws_path_edit)
-        hbox.addWidget(open_explorer_btn_ws)
         hbox.addWidget(ws_browse_btn)
         hbox.addWidget(self.backup_btn)
         hbox.addWidget(self.refresh_btn)
@@ -1415,10 +1798,16 @@ class FLPluginDatabaseOrganizer(QMainWindow):
 
     def apply_dark_theme(self) -> None:
         self.is_dark_mode = True
+        app = QApplication.instance()
+        if app:
+            app.setStyleSheet(DARK_THEME_QSS)
         self.setStyleSheet(DARK_THEME_QSS)
 
     def apply_light_theme(self) -> None:
         self.is_dark_mode = False
+        app = QApplication.instance()
+        if app:
+            app.setStyleSheet(LIGHT_THEME_QSS)
         self.setStyleSheet(LIGHT_THEME_QSS)
 
     def _open_settings(self) -> None:
@@ -1429,11 +1818,30 @@ class FLPluginDatabaseOrganizer(QMainWindow):
             self._populate_table()
 
     def _open_help(self) -> None:
-        dlg = HelpDialog(self)
-        dlg.exec()
-
-    def _open_in_explorer(self) -> None:
-        subprocess.Popen(["explorer", str(self.manager.db_path)])
+        app_dir = Path(__file__).parent.resolve()
+        pdf_path = app_dir / "help.pdf"
+        if pdf_path.exists():
+            os.startfile(str(pdf_path))
+        else:
+            md_path = app_dir / "help.md"
+            if not md_path.exists():
+                try:
+                    with open(md_path, "w", encoding="utf-8") as f:
+                        f.write(
+                            "# FL Studio Plugin Database Organizer Help Guide\n\n"
+                            "### Quick Instructions\n"
+                            "1. Select your FL Studio Plugin database directory.\n"
+                            "2. Click **Start Scan**.\n"
+                            "3. Drag and drop plugins from the left panel into the custom folders on the right panel.\n"
+                            "4. Use the context menu (Right-click) on tree items to rename, create, or delete folders.\n"
+                            "5. Auto-Sort and Redundancy checker are available in the Settings dialog.\n"
+                        )
+                except Exception:
+                    pass
+            try:
+                os.startfile(str(md_path))
+            except Exception:
+                pass
 
     # =========================================================================
     # Async Threading
@@ -1445,7 +1853,7 @@ class FLPluginDatabaseOrganizer(QMainWindow):
         self.start_scan_btn.setText("Scanning…")
         self._run_scan(on_success=self._transition_to_workspace)
 
-    def _run_scan(self, on_success=None) -> None:
+    def _run_scan(self, on_success=None, force_installed_scan: bool = True) -> None:
         """Launches a background ScanWorker."""
         if self.auto_backup_enabled and self.manager.db_path.exists():
             self._do_backup_zip(silent=True)
@@ -1457,7 +1865,7 @@ class FLPluginDatabaseOrganizer(QMainWindow):
         self.show_status("Scanning plugin database…")
 
         thread = QThread(self)
-        worker = ScanWorker(self.manager)
+        worker = ScanWorker(self.manager, force_installed_scan=force_installed_scan)
         worker.moveToThread(thread)
 
         thread.started.connect(worker.run)
@@ -1475,6 +1883,35 @@ class FLPluginDatabaseOrganizer(QMainWindow):
         self._current_scan_thread = thread
         self._current_scan_worker = worker   # Keep alive!
         self._current_scan_callback = on_success
+
+        self._active_threads.append(thread)
+        thread.start()
+
+    def _run_restore(self, backup_zip_path: str) -> None:
+        self._set_ui_enabled(False)
+        self._show_loading(True)
+        self.progress_bar.setRange(0, 100)
+        self.progress_bar.setValue(0)
+        self.show_status("Restoring backup…")
+
+        thread = QThread(self)
+        worker = RestoreWorker(self.manager, backup_zip_path)
+        worker.moveToThread(thread)
+
+        thread.started.connect(worker.run)
+        worker.progress.connect(self._on_scan_progress)
+        worker.status_message.connect(self._update_status_bar)
+        worker.finished.connect(self._on_restore_success)
+        worker.error.connect(self._on_restore_error)
+
+        worker.finished.connect(thread.quit)
+        worker.finished.connect(worker.deleteLater)
+        worker.error.connect(thread.quit)
+        worker.error.connect(worker.deleteLater)
+        thread.finished.connect(thread.deleteLater)
+
+        self._current_restore_thread = thread
+        self._current_restore_worker = worker   # Keep alive!
 
         self._active_threads.append(thread)
         thread.start()
@@ -1562,6 +1999,7 @@ class FLPluginDatabaseOrganizer(QMainWindow):
         thread = getattr(self, "_current_scan_thread", None)
         if thread:
             thread.quit()
+            thread.wait()
             if thread in self._active_threads:
                 self._active_threads.remove(thread)
             self._current_scan_thread = None
@@ -1582,6 +2020,7 @@ class FLPluginDatabaseOrganizer(QMainWindow):
         thread = getattr(self, "_current_scan_thread", None)
         if thread:
             thread.quit()
+            thread.wait()
             if thread in self._active_threads:
                 self._active_threads.remove(thread)
             self._current_scan_thread = None
@@ -1609,6 +2048,7 @@ class FLPluginDatabaseOrganizer(QMainWindow):
         thread = getattr(self, "_current_scan_thread", None)
         if thread:
             thread.quit()
+            thread.wait()
             if thread in self._active_threads:
                 self._active_threads.remove(thread)
             self._current_scan_thread = None
@@ -1627,11 +2067,54 @@ class FLPluginDatabaseOrganizer(QMainWindow):
             f"An error occurred during the background operation:\n\n{err_msg}",
         )
 
+    @Slot()
+    def _on_restore_success(self) -> None:
+        thread = getattr(self, "_current_restore_thread", None)
+        if thread:
+            thread.quit()
+            thread.wait()
+            if thread in self._active_threads:
+                self._active_threads.remove(thread)
+            self._current_restore_thread = None
+        self._current_restore_worker = None
+
+        self.show_status("Refreshing database structure…")
+        self._run_scan(on_success=self._on_restore_fully_done, force_installed_scan=True)
+
+    def _on_restore_fully_done(self) -> None:
+        QMessageBox.information(
+            self, "Restore Success",
+            "Backup restoration completed successfully."
+        )
+
+    @Slot(str)
+    def _on_restore_error(self, err_msg: str) -> None:
+        thread = getattr(self, "_current_restore_thread", None)
+        if thread:
+            thread.quit()
+            thread.wait()
+            if thread in self._active_threads:
+                self._active_threads.remove(thread)
+            self._current_restore_thread = None
+        self._current_restore_worker = None
+
+        logging.error("Background restore error:\n%s", err_msg)
+
+        self._set_ui_enabled(True)
+        self._show_loading(False)
+        self.progress_bar.setRange(0, 100)
+        self.show_status("Restore failed")
+        QMessageBox.critical(
+            self, "Restore Failed",
+            f"An error occurred during backup restoration:\n\n{err_msg}",
+        )
+
     @Slot(object)
     def _on_generic_success(self, result) -> None:
         thread = getattr(self, "_current_generic_thread", None)
         if thread:
             thread.quit()
+            thread.wait()
             if thread in self._active_threads:
                 self._active_threads.remove(thread)
             self._current_generic_thread = None
@@ -1653,6 +2136,7 @@ class FLPluginDatabaseOrganizer(QMainWindow):
         thread = getattr(self, "_current_generic_thread", None)
         if thread:
             thread.quit()
+            thread.wait()
             if thread in self._active_threads:
                 self._active_threads.remove(thread)
             self._current_generic_thread = None
@@ -1839,6 +2323,7 @@ class FLPluginDatabaseOrganizer(QMainWindow):
         )
         if chosen:
             self.manager.db_path = Path(chosen).resolve()
+            self.manager.clear_installed_cache()
             self.welcome_path_edit.setText(str(self.manager.db_path))
             self.ws_path_edit.setText(str(self.manager.db_path))
             self.show_status(f"Path updated: {self.manager.db_path}")
@@ -1905,9 +2390,10 @@ class FLPluginDatabaseOrganizer(QMainWindow):
                 QMessageBox.warning(self, "Create Folder", "A folder with that name already exists.")
                 return
             try:
-                new_dir.mkdir(parents=True)
+                import os
+                os.makedirs(new_dir, exist_ok=True)
                 self.show_status(f"Created folder: {name.strip()}")
-                self._run_scan()
+                self._run_scan(force_installed_scan=False)
             except Exception as e:
                 QMessageBox.critical(self, "Error", str(e))
 
@@ -1936,7 +2422,7 @@ class FLPluginDatabaseOrganizer(QMainWindow):
                 else:
                     rename_triplet(curr, new_name.strip())
                 self.show_status(f"Renamed to '{new_name.strip()}'")
-                self._run_scan()
+                self._run_scan(force_installed_scan=False)
             except Exception as e:
                 QMessageBox.critical(self, "Rename Error", str(e))
 
@@ -1962,7 +2448,7 @@ class FLPluginDatabaseOrganizer(QMainWindow):
                 try:
                     shutil.rmtree(target)
                     self.show_status(f"Deleted folder: {target.name}")
-                    self._run_scan()
+                    self._run_scan(force_installed_scan=False)
                 except Exception as e:
                     QMessageBox.critical(self, "Delete Error", str(e))
         else:
@@ -1972,10 +2458,19 @@ class FLPluginDatabaseOrganizer(QMainWindow):
                 QMessageBox.Yes | QMessageBox.No, QMessageBox.No,
             )
             if confirm == QMessageBox.Yes:
+                def single_delete(fst_path, status_message=None, progress_signal=None):
+                    if status_message:
+                        status_message.emit(f"Deleting preset {fst_path.stem}…")
+                    if progress_signal:
+                        progress_signal.emit(25, f"Deleting preset {fst_path.stem}…")
+                    self.manager.delete_plugin(fst_path)
+                    if progress_signal:
+                        progress_signal.emit(45, "Cleaning up references…")
+
                 self.run_async(
-                    self.manager.delete_plugin,
+                    single_delete,
                     callback=lambda _: self.show_status(f"Deleted: {target.name}"),
-                    status_prefix="Deleting",
+                    status_prefix="Deleting Preset",
                     fst_path=target,
                 )
 

@@ -221,6 +221,11 @@ class FLPluginManager:
         self.effects_tree: Optional[CustomFolderNode] = None
         self.generators_tree: Optional[CustomFolderNode] = None
 
+        self._cached_installed_triplets: Optional[List[PluginTriplet]] = None
+
+    def clear_installed_cache(self) -> None:
+        self._cached_installed_triplets = None
+
     # ------------------------------------------------------------------
     # Public: primary scan entry-point
     # ------------------------------------------------------------------
@@ -257,7 +262,7 @@ class FLPluginManager:
 
         return files_found
 
-    def scan(self, progress_callback: Optional[Callable[[int, str], None]] = None) -> None:
+    def scan(self, force_installed_scan: bool = False, progress_callback: Optional[Callable[[int, str], None]] = None) -> None:
         """
         Full two-pass scan:
           Pass 1 – count total .fst files in Installed/ to compute percentages.
@@ -270,14 +275,51 @@ class FLPluginManager:
         self.custom_triplets.clear()
         self.active_installed_triplets.clear()
 
-        # --- Pass 1: count total .fst files ---
         installed_dir = self.db_path / "Installed"
-        total_fst = 0
-        if installed_dir.exists() and installed_dir.is_dir():
-            total_fst = len(self._find_fst_files_safely(installed_dir))
 
-        # --- Pass 2: scan with progress ---
-        self._scan_installed_folder(total_fst, progress_callback)
+        if not force_installed_scan and self._cached_installed_triplets is not None:
+            # Load from cache
+            self.installed_triplets = [
+                PluginTriplet(
+                    name=t.name,
+                    fst_path=t.fst_path,
+                    nfo_path=t.nfo_path,
+                    png_path=t.png_path,
+                    vendor=t.vendor,
+                    type=t.type,
+                    format=t.format,
+                    fst_hash=t.fst_hash,
+                    resolved_png_path=t.resolved_png_path,
+                    status="Uncategorized",
+                    custom_paths=[]
+                ) for t in self._cached_installed_triplets
+            ]
+            if progress_callback:
+                progress_callback(90, "Loading cached installed index…")
+        else:
+            # --- Pass 1: count total .fst files ---
+            total_fst = 0
+            if installed_dir.exists() and installed_dir.is_dir():
+                total_fst = len(self._find_fst_files_safely(installed_dir))
+
+            # --- Pass 2: scan with progress ---
+            self._scan_installed_folder(total_fst, progress_callback)
+            # Save cache
+            self._cached_installed_triplets = [
+                PluginTriplet(
+                    name=t.name,
+                    fst_path=t.fst_path,
+                    nfo_path=t.nfo_path,
+                    png_path=t.png_path,
+                    vendor=t.vendor,
+                    type=t.type,
+                    format=t.format,
+                    fst_hash=t.fst_hash,
+                    resolved_png_path=t.resolved_png_path,
+                    status=t.status,
+                    custom_paths=list(t.custom_paths)
+                ) for t in self.installed_triplets
+            ]
 
         # Build custom trees (with loop protection)
         self.effects_tree = self._build_custom_tree(self.db_path / "Effects")
