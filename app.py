@@ -2148,13 +2148,16 @@ class FLPluginDatabaseOrganizer(QMainWindow):
         self._set_ui_enabled(True)
         self._show_loading(False)
         self.progress_bar.setRange(0, 100)
-        self._refresh_views()
 
         callback = getattr(self, "_current_generic_callback", None)
-        if callback:
-            self._current_generic_callback = None
-            callback(result)
-        self.show_status("Ready")
+        self._current_generic_callback = None
+
+        def on_scan_success():
+            if callback:
+                callback(result)
+            self.show_status("Ready")
+
+        self._run_scan(on_success=on_scan_success, force_installed_scan=False)
 
     @Slot(str)
     def _on_generic_error(self, err_msg: str) -> None:
@@ -2347,7 +2350,7 @@ class FLPluginDatabaseOrganizer(QMainWindow):
             self, "Select FL Studio Plugin Database Folder", str(self.manager.db_path)
         )
         if chosen:
-            self.manager.db_path = Path(chosen).resolve()
+            self.manager.db_path = Path(os.path.normpath(chosen)).resolve()
             self.manager.clear_installed_cache()
             self.welcome_path_edit.setText(str(self.manager.db_path))
             self.ws_path_edit.setText(str(self.manager.db_path))
@@ -2411,7 +2414,7 @@ class FLPluginDatabaseOrganizer(QMainWindow):
             self, "Create Folder", f"New folder name under '{parent_dir.name}':"
         )
         if ok and name.strip():
-            new_dir = parent_dir / name.strip()
+            new_dir = Path(os.path.normpath(parent_dir / name.strip())).resolve()
             if new_dir.exists():
                 QMessageBox.warning(self, "Create Folder", "A folder with that name already exists.")
                 return
@@ -2441,7 +2444,7 @@ class FLPluginDatabaseOrganizer(QMainWindow):
         if ok and new_name.strip():
             try:
                 if is_folder:
-                    target = curr.parent / new_name.strip()
+                    target = Path(os.path.normpath(curr.parent / new_name.strip())).resolve()
                     if target.exists():
                         raise FileExistsError(f"'{new_name}' already exists.")
                     curr.rename(target)

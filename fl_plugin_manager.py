@@ -209,7 +209,8 @@ class FLPluginManager:
         format_priority: Optional[List[str]] = None,
         ignore_patterns: Optional[List[str]] = None,
     ):
-        self.db_path = (db_path or get_default_plugin_database_path()).resolve()
+        path_val = db_path or get_default_plugin_database_path()
+        self.db_path = Path(os.path.normpath(str(path_val))).resolve()
         self.format_priority = format_priority or list(DEFAULT_FORMAT_PRIORITY)
         # Glob-style patterns (e.g. "Demo*", "*Trial*") to skip during scan
         self.ignore_patterns: List[str] = ignore_patterns or []
@@ -245,7 +246,7 @@ class FLPluginManager:
             
             db_path_str = data.get("db_path", "")
             if db_path_str:
-                self.db_path = Path(db_path_str).resolve()
+                self.db_path = Path(os.path.normpath(db_path_str)).resolve()
             
             format_priority = data.get("format_priority", None)
             if format_priority is not None:
