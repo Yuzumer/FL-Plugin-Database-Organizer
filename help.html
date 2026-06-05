@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FL Studio Plugin Database Organizer User Manual</title>
+    <style>
+        :root {
+            --bg-color: #111112;
+            --panel-bg: #18181c;
+            --text-color: #ffffff;
+            --text-muted: #a0a0a5;
+            --accent-color: #ff6b00;
+            --accent-hover: #ff8533;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --font-stack: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-stack);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar styling */
+        aside {
+            width: 280px;
+            background-color: var(--panel-bg);
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            padding: 30px 20px;
+            overflow-y: auto;
+            z-index: 10;
+        }
+
+        .sidebar-header {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-bottom: 10px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 0px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-color);
+            background-color: rgba(255, 255, 255, 0.04);
+            padding-left: 18px;
+        }
+
+        .nav-links a.active {
+            color: var(--bg-color);
+            background-color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Main content panel */
+        main {
+            margin-left: 280px;
+            padding: 40px 60px;
+            max-width: 960px;
+            width: 100%;
+        }
+
+        section {
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+            scroll-margin-top: 40px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-weight: 700;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 15px;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            margin: 20px 0 10px 0;
+            font-weight: 600;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        ul, ol {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: var(--text-color);
+        }
+
+        .tip-box {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-color);
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .tip-box h4 {
+            color: var(--accent-color);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .tip-box p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            aside {
+                width: 100%;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                padding: 20px;
+            }
+
+            main {
+                margin-left: 0;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <aside>
+        <div class="sidebar-header">
+            <h1>Plugin Organizer</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#welcome" class="active" id="lnk-welcome">1. Welcome & Architecture</a></li>
+            <li><a href="#journey" id="lnk-journey">2. User Journey</a></li>
+            <li><a href="#interface" id="lnk-interface">3. Main Interface Guide</a></li>
+            <li><a href="#safety" id="lnk-safety">4. Safety & System Safeguards</a></li>
+            <li><a href="#troubleshooting" id="lnk-troubleshooting">5. Troubleshooting & FAQs</a></li>
+        </ul>
+    </aside>
+
+    <main>
+        <section id="welcome">
+            <h2>1. Welcome & Architecture</h2>
+            <p>Welcome to the <strong>FL Studio Plugin Database Organizer</strong>, a high-fidelity utility designed to easily customize, sort, and organize your FL Studio plugin presets.</p>
+            <h3>FL Studio Preset Database Division</h3>
+            <p>FL Studio divides user plugin configurations into two fundamental categories:</p>
+            <ul>
+                <li><strong>Generators</strong>: Instruments, synthesizers, and samplers that produce sound/MIDI events.</li>
+                <li><strong>Effects</strong>: Dynamic processors, delay/reverb units, and audio modifiers that alter existing signals.</li>
+            </ul>
+            <h3>The Triplet File Model</h3>
+            <p>A single entry inside FL Studio's database is represented by a <strong>Triplet</strong> of files sharing the exact same base name:</p>
+            <ul>
+                <li><strong>.fst (Preset Data)</strong>: The core channel state configuration containing preset parameters.</li>
+                <li><strong>.nfo (Metadata Info)</strong>: A configuration text file specifying vendor properties, format category, and mapping properties.</li>
+                <li><strong>.png (Thumbnail Artwork)</strong>: The preset preview image rendered inside the FL Studio browser.</li>
+            </ul>
+        </section>
+
+        <section id="journey">
+            <h2>2. User Journey</h2>
+            <p>Follow this standard workflow to safely categorize and build your custom plugin database structure:</p>
+            <ol>
+                <li><strong>First Launch Path Configuration</strong>: On launch, specify the directory path to your FL Studio Plugin Database folder (typically under <code>Documents/Image-Line/FL Studio/Presets/Plugin database</code>) and click <strong>Start Scan</strong>.</li>
+                <li><strong>Reviewing Database</strong>: Inspect your plugins in the left panel table. The application parses the <code>Installed</code> directory structure to index all available items.</li>
+                <li><strong>Creating Subfolders</strong>: Right-click in the right-panel category tree and choose <strong>Create Folder Here</strong> to define your custom categories (e.g., "Reverbs", "Wavetable Synths").</li>
+                <li><strong>Categorizing Plugins</strong>: Select one or more plugins from the left panel table, drag them over your custom folders on the right panel, and drop them. The organizer dynamically copies the presets.</li>
+                <li><strong>Refresh FL Studio Cache</strong>: Once finished, open FL Studio, right-click the browser header, and click <strong>Refresh</strong> to load your updated category structures instantly.</li>
+            </ol>
+            <div class="tip-box">
+                <h4>Pro Tip</h4>
+                <p>You can drag multiple items simultaneously from the raw installed list to apply categories in bulk.</p>
+            </div>
+        </section>
+
+        <section id="interface">
+            <h2>3. Main Interface Guide</h2>
+            <p>The visual layout is engineered as a dual-panel synth-inspired command dashboard:</p>
+            <h3>Left Panel (Installed List)</h3>
+            <ul>
+                <li><strong>Installed Plugins Table</strong>: Lists all raw plugins scanned from your database. Clicking headers sorts them by name, vendor, format type, or categorization status.</li>
+                <li><strong>Search & Filter Box</strong>: Query plugins instantly by typing. Filter configurations to display only "Uncategorized Only" or "Categorized Only" to identify pending items.</li>
+                <li><strong>Format Sorting Priority</strong>: Set reorder preferences in the Settings panel. When multiple formats exist (e.g., VST, VST3, CLAP), the top format in the list is selected automatically.</li>
+            </ul>
+            <h3>Right Panel (Plugin Index Tree)</h3>
+            <ul>
+                <li><strong>Category Tree Customization</strong>: Displays your actual custom browser layout divided into the two native generators and effects subcategories.</li>
+                <li><strong>Drag-and-Drop Operations</strong>: Drag items over the tree views. A glowing flame-orange outline highlights the target folder to indicate an active drop location.</li>
+            </ul>
+        </section>
+
+        <section id="safety">
+            <h2>4. Safety & System Safeguards</h2>
+            <p>To protect your environment, the engine incorporates standard enterprise-grade safety properties:</p>
+            <h3>Read-Only Installed Folder Constraints</h3>
+            <p>The raw <code>Installed</code> folder structure acts as a read-only index generated by FL Studio. The application never alters or deletes presets in this directory to prevent registry reference losses.</p>
+            <h3>Additive-Only Custom Directory Operations</h3>
+            <p>When creating or restructuring custom folders, folder creation is strictly additive via pointwise <code>os.makedirs()</code> calls, ensuring that empty target categories do not trigger sweeping subfolder wipes.</p>
+            <h3>Resilient File Restoration & Permission Handling</h3>
+            <p>When restoring a database from backups, if a destination preset file is locked or marked as read-only by OS configurations, the restore engine dynamically strips read-only flags to prevent permission exceptions and lockups.</p>
+        </section>
+
+        <section id="troubleshooting">
+            <h2>5. Troubleshooting & FAQs</h2>
+            <h3>Typical Directory Errors</h3>
+            <p>If the application warns that a directory does not exist, check that your folder path terminates at the root <code>Plugin database</code> directory, which contains the <code>Installed</code>, <code>Effects</code>, and <code>Generators</code> folders.</p>
+            <h3>Backup Recovery Procedures</h3>
+            <p>In the Settings menu, you can configure the organizer to automatically generate backups before each scan, or manually trigger backup archives. Backups are stored in ZIP format inside a folder named <code>Backup/</code> at your root database location.</p>
+            <h3>Post-Restore Verification</h3>
+            <p>When restoring a database structure, the application runs a fast background scan automatically to verify that all presets are restored, and refreshes the lists without freezing the main window.</p>
+        </section>
+    </main>
+
+    <script>
+        // Simple active link visual state switcher
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 60)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href') === `#${current}`) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

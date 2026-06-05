@@ -33,8 +33,8 @@ from PySide6.QtWidgets import (
     QListWidget, QListWidgetItem, QCheckBox, QDialogButtonBox,
     QGridLayout, QTextEdit, QSizePolicy, QScrollArea
 )
-from PySide6.QtCore import Qt, QMimeData, QPoint, QObject, Signal, Slot, QThread
-from PySide6.QtGui import QDrag, QPixmap, QPainter, QColor, QFont
+from PySide6.QtCore import Qt, QMimeData, QPoint, QObject, Signal, Slot, QThread, QStandardPaths, QUrl
+from PySide6.QtGui import QDrag, QPixmap, QPainter, QColor, QFont, QDesktopServices
 
 from fl_plugin_manager import (
     FLPluginManager, PluginTriplet, CustomFolderNode, find_triplet_files,
@@ -1844,30 +1844,19 @@ class FLPluginDatabaseOrganizer(QMainWindow):
             self._populate_table()
 
     def _open_help(self) -> None:
-        app_dir = Path(__file__).parent.resolve()
-        pdf_path = app_dir / "help.pdf"
-        if pdf_path.exists():
-            os.startfile(str(pdf_path))
+        if hasattr(sys, "_MEIPASS"):
+            base_dir = Path(sys._MEIPASS)
         else:
-            md_path = app_dir / "help.md"
-            if not md_path.exists():
-                try:
-                    with open(md_path, "w", encoding="utf-8") as f:
-                        f.write(
-                            "# FL Studio Plugin Database Organizer Help Guide\n\n"
-                            "### Quick Instructions\n"
-                            "1. Select your FL Studio Plugin database directory.\n"
-                            "2. Click **Start Scan**.\n"
-                            "3. Drag and drop plugins from the left panel into the custom folders on the right panel.\n"
-                            "4. Use the context menu (Right-click) on tree items to rename, create, or delete folders.\n"
-                            "5. Auto-Sort and Redundancy checker are available in the Settings dialog.\n"
-                        )
-                except Exception:
-                    pass
-            try:
-                os.startfile(str(md_path))
-            except Exception:
-                pass
+            base_dir = Path(__file__).parent.resolve()
+            
+        help_path = base_dir / "help.html"
+        if not help_path.exists():
+            help_path = Path("help.html").resolve()
+            
+        if help_path.exists():
+            QDesktopServices.openUrl(QUrl.fromLocalFile(str(help_path)))
+        else:
+            QMessageBox.critical(self, "Help Error", f"Unable to locate user manual at:\n{help_path}")
 
     # =========================================================================
     # Async Threading
