@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,7 +34,7 @@
 
         /* Sidebar styling */
         aside {
-            width: 280px;
+            width: 300px;
             background-color: var(--panel-bg);
             border-right: 1px solid var(--border-color);
             position: fixed;
@@ -52,7 +53,7 @@
         }
 
         .sidebar-header h1 {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             font-weight: 700;
             color: var(--accent-color);
             text-transform: uppercase;
@@ -92,9 +93,9 @@
 
         /* Main content panel */
         main {
-            margin-left: 280px;
+            margin-left: 300px;
             padding: 40px 60px;
-            max-width: 960px;
+            max-width: 1000px;
             width: 100%;
         }
 
@@ -108,51 +109,118 @@
         h2 {
             font-size: 1.8rem;
             color: var(--accent-color);
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             font-weight: 700;
             border-left: 4px solid var(--accent-color);
             padding-left: 15px;
         }
 
         h3 {
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             color: var(--text-color);
-            margin: 20px 0 10px 0;
+            margin: 25px 0 12px 0;
             font-weight: 600;
         }
 
         p {
             color: var(--text-muted);
             margin-bottom: 15px;
-            font-size: 1rem;
+            font-size: 0.975rem;
         }
 
-        ul, ol {
+        ul,
+        ol {
             color: var(--text-muted);
             margin-bottom: 20px;
             padding-left: 20px;
         }
 
         li {
-            margin-bottom: 8px;
+            margin-bottom: 10px;
+            font-size: 0.975rem;
         }
 
         strong {
             color: var(--text-color);
         }
 
+        /* Numbered Visual Steps */
+        .step-list {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 25px;
+        }
+
+        .step-list li {
+            position: relative;
+            padding-left: 45px;
+            margin-bottom: 25px;
+        }
+
+        .step-badge {
+            position: absolute;
+            left: 0;
+            top: 2px;
+            background-color: var(--panel-bg);
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        /* Image Placeholder Styling */
+        .img-placeholder {
+            background-color: #0b0b0d;
+            border: 1px dashed rgba(255, 107, 0, 0.4);
+            border-radius: 4px;
+            padding: 30px 15px;
+            text-align: center;
+            margin: 20px 0;
+            color: var(--text-muted);
+        }
+
+        .img-placeholder-meta {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .img-placeholder-meta span {
+            color: var(--accent-color);
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .img-placeholder img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 15px auto 0 auto;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Tip callouts */
         .tip-box {
             background-color: var(--panel-bg);
             border: 1px solid var(--border-color);
             border-left: 4px solid var(--accent-color);
             padding: 20px;
-            margin: 20px 0;
+            margin: 25px 0;
         }
 
         .tip-box h4 {
             color: var(--accent-color);
             margin-bottom: 8px;
             font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .tip-box p {
@@ -160,7 +228,7 @@
             font-size: 0.95rem;
         }
 
-        /* Responsive */
+        /* Responsive design rules */
         @media (max-width: 768px) {
             body {
                 flex-direction: column;
@@ -181,6 +249,7 @@
         }
     </style>
 </head>
+
 <body>
     <aside>
         <div class="sidebar-header">
@@ -198,78 +267,191 @@
     <main>
         <section id="welcome">
             <h2>1. Welcome & Architecture</h2>
-            <p>Welcome to the <strong>FL Studio Plugin Database Organizer</strong>, a high-fidelity utility designed to easily customize, sort, and organize your FL Studio plugin presets.</p>
+            <p>Welcome to the <strong>FL Studio Plugin Database Organizer</strong>. This local utility is engineered to
+                simplify the task of arranging your synthesizer and effect presets inside FL Studio, bypassing tedious
+                manual file manipulation in Windows Explorer.</p>
+
             <h3>FL Studio Preset Database Division</h3>
             <p>FL Studio divides user plugin configurations into two fundamental categories:</p>
             <ul>
-                <li><strong>Generators</strong>: Instruments, synthesizers, and samplers that produce sound/MIDI events.</li>
-                <li><strong>Effects</strong>: Dynamic processors, delay/reverb units, and audio modifiers that alter existing signals.</li>
+                <li><strong>Generators</strong>: Instruments, synthesizers, and samplers that produce sound/MIDI events.
+                </li>
+                <li><strong>Effects</strong>: Dynamic processors, delay/reverb units, and audio modifiers that alter
+                    existing signals.</li>
             </ul>
+
             <h3>The Triplet File Model</h3>
-            <p>A single entry inside FL Studio's database is represented by a <strong>Triplet</strong> of files sharing the exact same base name:</p>
+            <p>A single entry inside FL Studio's database is represented by a <strong>Triplet</strong> of files sharing
+                the exact same base name:</p>
             <ul>
-                <li><strong>.fst (Preset Data)</strong>: The core channel state configuration containing preset parameters.</li>
-                <li><strong>.nfo (Metadata Info)</strong>: A configuration text file specifying vendor properties, format category, and mapping properties.</li>
-                <li><strong>.png (Thumbnail Artwork)</strong>: The preset preview image rendered inside the FL Studio browser.</li>
+                <li><strong>.fst (Preset Data)</strong>: The core channel state configuration containing preset
+                    parameters.</li>
+                <li><strong>.nfo (Metadata Info)</strong>: A configuration text file specifying vendor properties,
+                    format category, and mapping properties.</li>
+                <li><strong>.png (Thumbnail Artwork)</strong>: The preset preview image rendered inside the FL Studio
+                    browser.</li>
             </ul>
+
+            <div class="img-placeholder">
+                <div class="img-placeholder-meta">PLACEHOLDER: <span>fig_1_triplet_structure.png</span></div>
+                <p>Visual example of a standard plugin triplet (.fst, .nfo, .png) as stored inside the file system.</p>
+                <!-- Remove the comment tags below and provide the screenshot path when ready -->
+                <!-- <img src="images/fig_1_triplet_structure.png" alt="Triplet Structure Diagram"> -->
+            </div>
         </section>
 
         <section id="journey">
             <h2>2. User Journey</h2>
-            <p>Follow this standard workflow to safely categorize and build your custom plugin database structure:</p>
-            <ol>
-                <li><strong>First Launch Path Configuration</strong>: On launch, specify the directory path to your FL Studio Plugin Database folder (typically under <code>Documents/Image-Line/FL Studio/Presets/Plugin database</code>) and click <strong>Start Scan</strong>.</li>
-                <li><strong>Reviewing Database</strong>: Inspect your plugins in the left panel table. The application parses the <code>Installed</code> directory structure to index all available items.</li>
-                <li><strong>Creating Subfolders</strong>: Right-click in the right-panel category tree and choose <strong>Create Folder Here</strong> to define your custom categories (e.g., "Reverbs", "Wavetable Synths").</li>
-                <li><strong>Categorizing Plugins</strong>: Select one or more plugins from the left panel table, drag them over your custom folders on the right panel, and drop them. The organizer dynamically copies the presets.</li>
-                <li><strong>Refresh FL Studio Cache</strong>: Once finished, open FL Studio, right-click the browser header, and click <strong>Refresh</strong> to load your updated category structures instantly.</li>
-            </ol>
+            <p>The standard operational pipeline details how to safely read your raw scan, customize your directory
+                layout, and write changes back to FL Studio.</p>
+
+            <ul class="step-list">
+                <li>
+                    <div class="step-badge">1</div>
+                    <strong>Select Database Location</strong>
+                    <p>On launching the application, choose the location of your target database folder. By default, FL
+                        Studio places this folder under your personal Documents directory.</p>
+                    <div class="img-placeholder">
+                        <div class="img-placeholder-meta">PLACEHOLDER: <span>fig_2_welcome_screen.png</span></div>
+                        <p>The initial welcome screen featuring the Database Path selector and scanner setup.</p>
+                        <!-- <img src="images/fig_2_welcome_screen.png" alt="Welcome Screen Path Selection"> -->
+                    </div>
+                </li>
+                <li>
+                    <div class="step-badge">2</div>
+                    <strong>Initialize the Scan</strong>
+                    <p>Click <strong>Start Scan</strong>. The background worker parses your directories, verifies
+                        existing formats, indexes all raw assets, and loads the split dual-panel workspace.</p>
+                </li>
+                <li>
+                    <div class="step-badge">3</div>
+                    <strong>Explore Your Workspace</strong>
+                    <p>Once loaded, review the left-hand panel containing all uncategorized plugins and the right-hand
+                        panel detailing your actual FL Studio browser categories.</p>
+                    <div class="img-placeholder">
+                        <div class="img-placeholder-meta">PLACEHOLDER: <span>fig_3_workspace_overview.png</span></div>
+                        <p>The split workspace overview showing raw installed items on the left and active custom trees
+                            on the right.</p>
+                        <!-- <img src="images/fig_3_workspace_overview.png" alt="Main Workspace View"> -->
+                    </div>
+                </li>
+                <li>
+                    <div class="step-badge">4</div>
+                    <strong>Define Custom Categories</strong>
+                    <p>Right-click anywhere inside the <strong>Generators</strong> or <strong>Effects</strong> trees on
+                        the right-hand side. Select <strong>Create Folder Here</strong> to create custom subcategories
+                        (e.g. "Reverbs", "Compressors", "Wavetable").</p>
+                    <div class="img-placeholder">
+                        <div class="img-placeholder-meta">PLACEHOLDER: <span>fig_4_context_menu.png</span></div>
+                        <p>Right-click context options displayed over custom tree nodes for quick directory
+                            manipulation.</p>
+                        <!-- <img src="images/fig_4_context_menu.png" alt="Right-Click Context Menu"> -->
+                    </div>
+                </li>
+                <li>
+                    <div class="step-badge">5</div>
+                    <strong>Sort & Categorize Items</strong>
+                    <p>Drag one or more entries from the left list, and hover over your target folder in the right-hand
+                        tree. The folder will highlight with an orange outline. Drop the items to write the preset files
+                        safely to the target location.</p>
+                    <div class="img-placeholder">
+                        <div class="img-placeholder-meta">PLACEHOLDER: <span>fig_5_drag_active.png</span></div>
+                        <p>Active drag-and-drop highlight demonstrating target drop focus on a destination folder.</p>
+                        <!-- <img src="images/fig_5_drag_active.png" alt="Active Drag and Drop Operation"> -->
+                    </div>
+                </li>
+            </ul>
+
             <div class="tip-box">
-                <h4>Pro Tip</h4>
-                <p>You can drag multiple items simultaneously from the raw installed list to apply categories in bulk.</p>
+                <h4>Safety Notice</h4>
+                <p>The application never modifies the contents of your <strong>Installed</strong> directory. It serves
+                    as a secure, read-only cache to preserve system integrity.</p>
             </div>
         </section>
 
         <section id="interface">
             <h2>3. Main Interface Guide</h2>
-            <p>The visual layout is engineered as a dual-panel synth-inspired command dashboard:</p>
-            <h3>Left Panel (Installed List)</h3>
+            <p>Understand how the functional modules of the dashboard operate to improve your productivity.</p>
+
+            <h3>Left Panel (Raw Catalog)</h3>
+            <p>This table lists all valid indexed plugins found inside the raw directory structure. Sorting by columns
+                helps isolate entries quickly.</p>
             <ul>
-                <li><strong>Installed Plugins Table</strong>: Lists all raw plugins scanned from your database. Clicking headers sorts them by name, vendor, format type, or categorization status.</li>
-                <li><strong>Search & Filter Box</strong>: Query plugins instantly by typing. Filter configurations to display only "Uncategorized Only" or "Categorized Only" to identify pending items.</li>
-                <li><strong>Format Sorting Priority</strong>: Set reorder preferences in the Settings panel. When multiple formats exist (e.g., VST, VST3, CLAP), the top format in the list is selected automatically.</li>
+                <li><strong>Search Bar</strong>: Type key terms to instantly filter the list.</li>
+                <li><strong>Toggle Filters</strong>: Display "Uncategorized Only" to quickly focus on newly installed
+                    presets that still need an assigned folder.</li>
+                <li><strong>Dynamic Sorting</strong>: Click headers to sort by Name, Vendor, or Format.</li>
             </ul>
-            <h3>Right Panel (Plugin Index Tree)</h3>
+
+            <div class="img-placeholder">
+                <div class="img-placeholder-meta">PLACEHOLDER: <span>fig_6_left_panel_detail.png</span></div>
+                <p>Detailed view of the left list containing column sorting headers and category filter toggle buttons.
+                </p>
+                <!-- <img src="images/fig_6_left_panel_detail.png" alt="Left Table and Search Controls"> -->
+            </div>
+
+            <h3>Right Panel (Category Trees)</h3>
+            <p>This panel shows the organized directory structure displayed within FL Studio's browser catalog.</p>
             <ul>
-                <li><strong>Category Tree Customization</strong>: Displays your actual custom browser layout divided into the two native generators and effects subcategories.</li>
-                <li><strong>Drag-and-Drop Operations</strong>: Drag items over the tree views. A glowing flame-orange outline highlights the target folder to indicate an active drop location.</li>
+                <li><strong>Tabs Selection</strong>: Switch between the <strong>Generators</strong> and
+                    <strong>Effects</strong> trees depending on what you are organizing.
+                </li>
+                <li><strong>Double-Click Navigation</strong>: Double-click items to expand or collapse parent
+                    directories.</li>
+                <li><strong>Reread Structure</strong>: Click the refresh option to quickly re-read the folder layout if
+                    changes are made outside the application.</li>
             </ul>
         </section>
 
         <section id="safety">
             <h2>4. Safety & System Safeguards</h2>
-            <p>To protect your environment, the engine incorporates standard enterprise-grade safety properties:</p>
-            <h3>Read-Only Installed Folder Constraints</h3>
-            <p>The raw <code>Installed</code> folder structure acts as a read-only index generated by FL Studio. The application never alters or deletes presets in this directory to prevent registry reference losses.</p>
-            <h3>Additive-Only Custom Directory Operations</h3>
-            <p>When creating or restructuring custom folders, folder creation is strictly additive via pointwise <code>os.makedirs()</code> calls, ensuring that empty target categories do not trigger sweeping subfolder wipes.</p>
-            <h3>Resilient File Restoration & Permission Handling</h3>
-            <p>When restoring a database from backups, if a destination preset file is locked or marked as read-only by OS configurations, the restore engine dynamically strips read-only flags to prevent permission exceptions and lockups.</p>
+            <p>To prevent data loss and directory structural damage, the utility runs with strict, underlying database
+                protections.</p>
+
+            <h3>Additive-Only File Writing</h3>
+            <p>The system does not execute destructive, sweeping folder wipes. All modifications and transfers are
+                written to pointwise target addresses through safe <code>os.makedirs()</code> configurations, avoiding
+                unintentional bulk directory deletions.</p>
+
+            <h3>Permission and Lock Overrides</h3>
+            <p>During backup restoration or layout imports, files locked or marked as read-only by OS permissions or
+                active FL Studio instances will not crash the app. The restoration engine strips the read-only
+                attributes, attempts localized restoration, and alerts the user if individual items require a manual
+                system override.</p>
+
+            <div class="img-placeholder">
+                <div class="img-placeholder-meta">PLACEHOLDER: <span>fig_7_settings_dialog.png</span></div>
+                <p>Settings panel showing diagnostic configurations and format prioritization logic.</p>
+                <!-- <img src="images/fig_7_settings_dialog.png" alt="Settings Dialog Screen"> -->
+            </div>
         </section>
 
         <section id="troubleshooting">
             <h2>5. Troubleshooting & FAQs</h2>
-            <h3>Typical Directory Errors</h3>
-            <p>If the application warns that a directory does not exist, check that your folder path terminates at the root <code>Plugin database</code> directory, which contains the <code>Installed</code>, <code>Effects</code>, and <code>Generators</code> folders.</p>
-            <h3>Backup Recovery Procedures</h3>
-            <p>In the Settings menu, you can configure the organizer to automatically generate backups before each scan, or manually trigger backup archives. Backups are stored in ZIP format inside a folder named <code>Backup/</code> at your root database location.</p>
-            <h3>Post-Restore Verification</h3>
-            <p>When restoring a database structure, the application runs a fast background scan automatically to verify that all presets are restored, and refreshes the lists without freezing the main window.</p>
+
+            <h3>Frequently Asked Questions</h3>
+            <ul>
+                <li><strong>Where does this application save custom configurations?</strong><br>
+                    All workspace preferences, theme choices, and prioritizations are written to a localized, safe
+                    <code>settings.json</code> stored inside your operating system's standard Application Data
+                    directory.
+                </li>
+
+                <li><strong>How do I roll back an organization state?</strong><br>
+                    Open the Settings dialog and click <strong>Restore Backup</strong>. Select any previously compiled
+                    ZIP archive. The operation will run in a separate background thread to restore your files safely
+                    without causing application lockups.</li>
+
+                <li><strong>Why did my folder not show up in FL Studio?</strong><br>
+                    Ensure that you right-click the header of FL Studio’s internal browser pane and click
+                    <strong>Refresh</strong> to force FL Studio to reload the updated structure.
+                </li>
+            </ul>
         </section>
     </main>
 
     <script>
-        // Simple active link visual state switcher
+        // Simple active link visual state switcher on scroll
         const sections = document.querySelectorAll('section');
         const navLinks = document.querySelectorAll('.nav-links a');
 
@@ -292,4 +474,5 @@
         });
     </script>
 </body>
+
 </html>
